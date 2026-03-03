@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 3%;
+    --foreground: 216 20% 97%;
+    --card: 220 18% 6%;
+    --card-foreground: 216 20% 97%;
+    --popover: 220 18% 6%;
+    --popover-foreground: 216 20% 97%;
+    --primary: 197 100% 58%;
+    --primary-foreground: 220 20% 3%;
+    --secondary: 220 12% 12%;
+    --secondary-foreground: 216 20% 97%;
+    --muted: 220 12% 12%;
+    --muted-foreground: 215 12% 70%;
+    --accent: 197 100% 58%;
+    --accent-foreground: 220 20% 3%;
+    --destructive: 0 72% 71%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 197 100% 58% / 0.18;
+    --input: 220 12% 15%;
+    --ring: 197 100% 58%;
+    --radius: 0.5rem;
+    
+    --cyan: #29BFFF;
+    --cyan-glow: rgba(41, 191, 255, 0.35);
+    --obsidian: #07080A;
+    --obsidian-lift: #0E1116;
+    --text-primary: #F2F5F9;
+    --text-secondary: #A7B0BC;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#07080A] text-[#F2F5F9] antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+  }
+  
+  ::selection {
+    background: rgba(41, 191, 255, 0.3);
+    color: #F2F5F9;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E1116;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(41, 191, 255, 0.4);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(41, 191, 255, 0.6);
+}
+
+/* Mono font for numbers */
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Ticker tape animation */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-scroll {
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.ticker-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Scanline animation */
+@keyframes scanline {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.scanline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  animation: scanline 2.5s ease-in-out infinite;
+  opacity: 0.5;
+}
+
+/* Glow effects */
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(41, 191, 255, 0.2), 0 0 40px rgba(41, 191, 255, 0.1);
+}
+
+.glow-border {
+  box-shadow: inset 0 0 0 1px rgba(41, 191, 255, 0.18), 0 0 20px rgba(41, 191, 255, 0.08);
+}
+
+/* Grid cell focus state */
+.cell-focus {
+  box-shadow: inset 0 0 0 1px rgba(41, 191, 255, 0.5), 0 0 30px rgba(41, 191, 255, 0.15);
+}
+
+/* Pulse animation for sync */
+@keyframes sync-pulse {
+  0%, 100% {
+    border-color: rgba(41, 191, 255, 0.18);
+  }
+  50% {
+    border-color: rgba(41, 191, 255, 0.8);
+  }
+}
+
+.sync-pulse {
+  animation: sync-pulse 400ms ease-in-out;
+}
+
+/* Slide animations */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.slide-in-right {
+  animation: slide-in-right 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-out-right {
+  animation: slide-out-right 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Fade animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fade-in 250ms ease-out forwards;
+}
+
+.fade-in-up {
+  animation: fade-in-up 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  animation: fade-in-up 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .ticker-scroll {
+    animation: none;
+  }
+}
+
+/* TradingView widget container */
+.tradingview-widget-container {
+  width: 100%;
+  height: 100%;
+}
+
+.tradingview-widget-container iframe {
+  border-radius: 4px;
+}
